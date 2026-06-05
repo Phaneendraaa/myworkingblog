@@ -1,36 +1,103 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# InsightHub — Simple MDX Content Site
 
-## Getting Started
+A lightweight, SEO-friendly content website built with Next.js. Publish articles by adding MDX files — everything else updates automatically.
 
-First, run the development server:
+## Tech Stack
+
+- Next.js App Router (static generation)
+- TypeScript
+- Tailwind CSS + custom styles
+- MDX with YouTube & X/Twitter embeds
+- Vercel-ready deployment
+
+## Quick Start
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Publishing Workflow
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Create an article** — add a file to the matching category folder:
 
-## Learn More
+   ```
+   content/finance/my-article.mdx
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+2. **Add frontmatter:**
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   ```yaml
+   ---
+   title: My Article Title
+   description: Short SEO description
+   category: finance
+   publishDate: 2026-06-01
+   coverImage: /images/my-image.jpg
+   tags:
+     - tag-one
+   featured: false
+   ---
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. **Upload images** to `public/images/`
 
-## Deploy on Vercel
+4. **Paste YouTube or X links** on their own line in the MDX body — they auto-embed.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+5. **Push to GitHub** — Vercel rebuilds automatically.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Folder Structure
+
+```
+content/
+├── finance/
+├── stock-market/
+├── business/
+├── technology/
+├── ai/
+├── careers/
+├── real-estate/
+├── insurance/
+├── sports/
+└── general/
+
+public/images/     # Article images
+app/               # Next.js pages
+components/        # UI components
+lib/               # Articles, categories, SEO, MDX
+```
+
+## Environment Variables
+
+Copy `.env.example` to `.env.local`:
+
+| Variable | Description |
+|---|---|
+| `NEXT_PUBLIC_SITE_URL` | Production URL for SEO (sitemap, canonical, OG) |
+| `NEXT_PUBLIC_ADS_ENABLED` | Set `true` to enable AdSense |
+| `NEXT_PUBLIC_ADSENSE_CLIENT_ID` | Your AdSense publisher ID |
+
+## Google AdSense
+
+Ad placeholders are built in and disabled by default. To enable:
+
+1. Set `NEXT_PUBLIC_ADS_ENABLED=true`
+2. Set `NEXT_PUBLIC_ADSENSE_CLIENT_ID=ca-pub-...`
+3. Replace slot IDs in `components/ads/` with your real AdSense slot IDs
+
+## Deploy to Vercel
+
+1. Push this repo to GitHub
+2. Import the project at [vercel.com/new](https://vercel.com/new)
+3. Set `NEXT_PUBLIC_SITE_URL` to your production domain
+4. Deploy — all pages are statically generated at build time
+
+## Commands
+
+```bash
+npm run dev      # Development server
+npm run build    # Production build (SSG)
+npm run start    # Serve production build
+```
